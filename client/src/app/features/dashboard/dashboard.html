@@ -1,1 +1,88 @@
-<p>dashboard works!</p>
+<!-- dashboard.html -->
+<div class="dashboard">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-logo">Fin<span>Dash</span></div>
+    <div class="navbar-actions">
+      <span class="navbar-user">{{ user?.name }}</span>
+      <button class="btn-logout" (click)="logout()">Sair</button>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO -->
+  <main class="main">
+
+    <!-- GREETING -->
+    <div class="greeting">
+      <p class="greeting-sub">{{ currentMonth }}/{{ currentYear }}</p>
+      <h1>Olá, <span>{{ user?.name }}</span> 👋</h1>
+    </div>
+
+    <!-- CARDS DE RESUMO -->
+    <div class="summary-cards">
+      <div class="card card-income">
+        <div class="card-label">Receitas</div>
+        <div class="card-value">{{ formatCurrency(totalIncome) }}</div>
+      </div>
+      <div class="card card-expense">
+        <div class="card-label">Despesas</div>
+        <div class="card-value">{{ formatCurrency(totalExpense) }}</div>
+      </div>
+      <div class="card card-balance">
+        <div class="card-label">Saldo</div>
+        <div class="card-value">{{ formatCurrency(balance) }}</div>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    @if (loading) {
+      <div class="loading">Carregando transações...</div>
+    }
+
+    <!-- TRANSAÇÕES RECENTES -->
+    @if (!loading) {
+      <div class="section">
+        <div class="section-header">
+          <h2>Transações Recentes</h2>
+          <a routerLink="/transactions" class="see-all">Ver todas →</a>
+        </div>
+
+        @if (transactions.length === 0) {
+          <div class="empty">Nenhuma transação este mês.</div>
+        }
+
+        <div class="tx-list">
+          @for (tx of transactions.slice(0, 5); track tx.id) {
+            <div class="tx-row">
+              <div class="tx-icon">
+                {{ tx.type === 'income' ? '💰' : '💸' }}
+              </div>
+              <div class="tx-info">
+                <div class="tx-name">{{ tx.description }}</div>
+                <div class="tx-category">{{ tx.category }}</div>
+              </div>
+              <div class="tx-amount" [class.positive]="tx.type === 'income'" [class.negative]="tx.type === 'expense'">
+             {{ tx.type === 'income' ? '+' : '-' }}{{ formatCurrency(toNumber(tx.amount)) }}
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a routerLink="/dashboard" class="nav-item active">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </a>
+    <a routerLink="/transactions" class="nav-item">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Transações</span>
+    </a>
+  </nav>
+
+</div>

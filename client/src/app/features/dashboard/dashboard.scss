@@ -1,0 +1,249 @@
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f0f12;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #2a2a35;
+  background: #17171c;
+
+  &-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: #e8e8f0;
+    span { color: #7c5cfc; }
+  }
+
+  &-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &-user {
+    font-size: 14px;
+    color: #6b6b80;
+  }
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid #2a2a35;
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: #6b6b80;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #ff4f6a;
+    color: #ff4f6a;
+  }
+}
+
+/* ── MAIN ── */
+.main {
+  flex: 1;
+  padding: 24px;
+  padding-bottom: 80px;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── GREETING ── */
+.greeting {
+  margin-bottom: 24px;
+
+  &-sub {
+    font-size: 11px;
+    color: #6b6b80;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    span { color: #7c5cfc; }
+  }
+}
+
+/* ── CARDS ── */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #2a2a35;
+
+  &-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+    font-family: 'Space Mono', monospace;
+  }
+
+  &-value {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+  }
+
+  &-income {
+    background: rgba(0, 229, 160, 0.08);
+    border-color: rgba(0, 229, 160, 0.2);
+    .card-label { color: #00e5a0; }
+    .card-value { color: #00e5a0; }
+  }
+
+  &-expense {
+    background: rgba(255, 79, 106, 0.08);
+    border-color: rgba(255, 79, 106, 0.2);
+    .card-label { color: #ff4f6a; }
+    .card-value { color: #ff4f6a; }
+  }
+
+  &-balance {
+    background: rgba(124, 92, 252, 0.08);
+    border-color: rgba(124, 92, 252, 0.2);
+    .card-label { color: #7c5cfc; }
+    .card-value { color: #7c5cfc; }
+  }
+}
+
+/* ── SECTION ── */
+.section {
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #6b6b80;
+    }
+  }
+}
+
+.see-all {
+  font-size: 12px;
+  color: #7c5cfc;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 1px;
+
+  &:hover { text-decoration: underline; }
+}
+
+.loading, .empty {
+  text-align: center;
+  color: #6b6b80;
+  font-size: 14px;
+  padding: 40px 0;
+}
+
+/* ── TRANSAÇÕES ── */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tx-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #17171c;
+  border: 1px solid #2a2a35;
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: #3a3a45; }
+}
+
+.tx-icon { font-size: 20px; width: 32px; text-align: center; }
+
+.tx-info {
+  flex: 1;
+
+  &-name, .tx-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e8e8f0;
+  }
+
+  .tx-category {
+    font-size: 11px;
+    color: #6b6b80;
+    margin-top: 2px;
+  }
+}
+
+.tx-amount {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+
+  &.positive { color: #00e5a0; }
+  &.negative { color: #ff4f6a; }
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0 16px;
+  background: #17171c;
+  border-top: 1px solid #2a2a35;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  text-decoration: none;
+
+  .nav-icon { font-size: 20px; }
+
+  .nav-label {
+    font-size: 10px;
+    color: #6b6b80;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  &.active .nav-label { color: #7c5cfc; }
+}
