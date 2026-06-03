@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+/* styles.scss — estilos globais da aplicação */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0f0f12;
+  color: #e8e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove estilo padrão de listas */
+ul, ol { list-style: none; }
+
+/* Remove estilo padrão de links */
+a { text-decoration: none; color: inherit; }
